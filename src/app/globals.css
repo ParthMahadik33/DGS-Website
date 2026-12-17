@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --surface-0: #181818;
+    --surface-1: #1f1f1f;
+    --surface-2: #272727;
+    --surface-3: #313131;
+    --surface-cutaway: #2a2a29;
+    --accent-bronze: #c89f72;
+    --accent-bronze-light: #e2c29d;
+    --ease-weighted: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html,
+  body {
+    background-color: var(--surface-0);
+    color: #f5f5f4;
+    font-family: var(--font-manrope), sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Restrained architectural serif utility for key scene headings */
+@utility font-editorial {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: normal;
+}
+
+/* Named text styles from visual system (strict Tailwind type scale steps) */
+@utility heading-1 {
+  font-size: 3.75rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility heading-2 {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility heading-3 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@utility heading-4 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@utility heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@utility heading-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+@utility title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+@utility title-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+@utility body-5 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+@utility body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@utility button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+@utility button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+@utility button-xsm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+@utility caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+@utility caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+/* Desktop aspect-locked full-bleed stage for sheetal-sky-hero.png (1672 x 941).
+   Keeps both towers visible from roof to podium and preserves open sky on the left. */
+.tower-viewport-desktop {
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100dvh;
+}
+
+.tower-stage-desktop {
+  --stage-w: max(100cqw, calc(100cqh * 1672 / 941));
+  --stage-h: max(100cqh, calc(100cqw * 941 / 1672));
+  position: absolute;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  left: calc((100cqw - var(--stage-w)) * 0.84);
+  top: calc((100cqh - var(--stage-h)) * 0.5);
+}
+
+/* Keyboard focus indicator for SVG floor controls */
+.floor-control .floor-focus-ring {
+  opacity: 0;
+  transition: opacity 180ms var(--ease-weighted);
+}
+
+.floor-control:focus-visible .floor-focus-ring {
+  opacity: 1;
+}
+
+/* Aspect-locked contain stage for apartment-cutaway.png (1536 x 1024)
+   Blends seamlessly into #2A2A29 matte and locks hotspot percentages across all widths */
+.cutaway-viewport {
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-cutaway);
+}
+
+.cutaway-stage {
+  --stage-w: min(100cqw, calc(100cqh * 1536 / 1024));
+  --stage-h: min(100cqh, calc(100cqw * 1024 / 1536));
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  flex-shrink: 0;
+}
+
+/* Micro-state UI transitions (never compete with GSAP scene transforms) */
+.motion-ui {
+  transition-property: transform, opacity, background-color, border-color, color;
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-weighted);
+}
+
+@keyframes hotspot-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  75% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.hotspot-ring {
+  animation: hotspot-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-ring {
+    animation: none;
+    opacity: 0.35;
+  }
+}
